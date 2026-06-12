@@ -51,6 +51,7 @@ GET /komik-populer/manhwa
 GET /komik-populer/manhua
 GET /detail-komik/:slug
 GET /baca-chapter/:slug/:chapter
+GET /image-proxy?url=imageUrl
 GET /search?q=keyword
 GET /berwarna
 GET /berwarna/page/:page

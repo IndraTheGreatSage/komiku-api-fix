@@ -64,6 +64,7 @@ const berwarnaRoute = require("./routes/berwarna");
 const genreAll = require("./routes/genre-all");
 const genreDetail = require("./routes/genre-detail");
 const genreRekomendasi = require("./routes/genre-rekomendasi");
+const imageProxyRoute = require("./routes/image-proxy");
 
 // Root route
 app.get("/", (req, res) => {
@@ -82,6 +83,7 @@ app.get("/", (req, res) => {
       "/baca-chapter/:slug/:chapter",
       "/search?q=keyword",
       "/genre-detail/:slug",
+      "/image-proxy?url=imageUrl",
     ],
   });
 });
@@ -97,6 +99,7 @@ app.use("/berwarna", berwarnaRoute);
 app.use("/genre-all", genreAll);
 app.use("/genre-rekomendasi", genreRekomendasi);
 app.use("/genre", genreDetail);
+app.use("/image-proxy", imageProxyRoute);
 
 app.listen(port, () => {
   console.log(`Server jalan di http://localhost:${port}`);
