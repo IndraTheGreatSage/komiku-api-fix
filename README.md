@@ -1,108 +1,256 @@
-<!-- GitAds-Verify: DBW8G884X4K725U9YJY8NEG65BPFJJKJ -->
+# Komikku API
+Restful API Manga bahasa Indonesia built with ❤️ and Go
 
-# Komiku REST API
+# Usage
+1. Clone this repository
+    ```bash
+    git clone https://github.com/Romi666/komikku-api.git
+    ```
+2. Init module
+    ```
+   go mod init komikku-api
+   ```
 
-Express.js REST API for fetching comic data from public Komiku pages.
+3. Installing dependencies
+    ```
+   go mod download
+   ```
+4. Build binary file
+   ```
+   make build
+   ```
+5. Run program
+   ```
+   make start
+   ```
+# Using Docker Compose
+#### Build image and run container
+   ```
+   make up
+   ```
 
-![Komiku API Docs preview](./img/komiku-api-docs-preview.svg)
+#### Remove image and stop container
+   ```
+   make down
+   ```
 
-## Links
+# API Collection
 
-API base URL:
+POSTMAN COLLECTION = https://www.getpostman.com/collections/4c984c36d27bb591c445
 
-```txt
-https://komiku-rest-api.vercel.app
-```
 
-Swagger docs:
+# API Output Example
 
-```txt
-https://komiku-rest-api.vercel.app/api-docs
-```
+## Get All Comic
 
-Static docs page:
+#### Get Comic List
 
-```txt
-https://vernsg.is-a.dev/komiku-api-docs
-```
+   ```
+   https://komiku-api.fly.dev/api/comic/list
+   https://komiku-api.fly.dev/api/comic/list?filter=manga
+   https://komiku-api.fly.dev/api/comic/list?filter=manhwa
+   https://komiku-api.fly.dev/api/comic/list?filter=manhua
+   ```
 
-## Features
+#### Get Popular Comic
+   ```
+   https://komiku-api.fly.dev/api/comic/popular/page/1
+   ```
 
-- Latest comics
-- Comic recommendations
-- Comic library with pagination
-- Popular comics
-- Comic details
-- Chapter reader
-- Comic search
-- Colored comics
-- Genre list and genre detail pages
+#### Get Recommended Comic
+   ```
+   https://komiku-api.fly.dev/api/comic/recommended/page/1
+   ```
 
-## Endpoints
+#### Get Newest Comic
+   ```
+   https://komiku-api.fly.dev/api/comic/newest/page/1
+   ```
 
-```txt
-GET /rekomendasi
-GET /terbaru
-GET /pustaka
-GET /pustaka/page/:page
-GET /komik-populer
-GET /komik-populer/manga
-GET /komik-populer/manhwa
-GET /komik-populer/manhua
-GET /detail-komik/:slug
-GET /baca-chapter/:slug/:chapter
-GET /image-proxy?url=imageUrl
-GET /search?q=keyword
-GET /berwarna
-GET /berwarna/page/:page
-GET /genre-all
-GET /genre-rekomendasi
-GET /genre/:slug
-GET /genre/:slug/page/:page
-```
+### API Example
+   ```
+   {
+    "success": true,
+    "data": [
+        {
+            "title": "Super Mechanic (The Legendary Mechanic)",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/2021/03/Komik-Super-Mechanic-The-Legendary-Mechanic.jpg",
+            "desc": "Pemain game veteran Han Xiao dari “Xinghai” meninggal secara tak terduga selama power leveling.",
+            "type": "Manhua",
+            "endpoint": "/manga/super-mechanic-the-legendary-mechanic/"
+        }
+    ],
+    "message": "Get All Comic",
+    "code": 200
+}
+   ```
 
-## Quick Test
+## Get Comic Info
+   ```
+   https://komiku-api.fly.dev/api/comic/info/{endpoint}
+   ```
 
-```bash
-curl https://komiku-rest-api.vercel.app/terbaru
-curl https://komiku-rest-api.vercel.app/detail-komik/komen-fuufu
-curl https://komiku-rest-api.vercel.app/baca-chapter/komen-fuufu/19
-```
+### API Example
+   ```
+   https://komiku-api.fly.dev/api/comic/info/manga/hack-g-u/
+   ```
+   ```
+   {
+    "success": true,
+    "data": {
+        "thumbnail": "https://thumbnail.komiku.id/wp-content/uploads/Komik-hackGU.jpg",
+        "title": ".hack//G.U.+",
+        "type": "Manga",
+        "author": "Tatsuya Hamazaki & Yuzuka Morita",
+        "status": "Ongoing",
+        "rating": "15 Tahun (minimal)",
+        "genre": [
+            "Action",
+            "Adventure",
+            "Fantasy",
+            "Magic",
+            "Mecha"
+        ],
+        "chapter_list": [
+            {
+                "name": "Chapter 6",
+                "endpoint": "/ch/hack-g-u-chapter-6/"
+            },
+            {
+                "name": "Chapter 5",
+                "endpoint": "/ch/hack-g-u-chapter-5/"
+            },
+            {
+                "name": "Chapter 4",
+                "endpoint": "/ch/hack-g-u-chapter-4/"
+            },
+            {
+                "name": "Chapter 3",
+                "endpoint": "/ch/hack-g-u-chapter-3/"
+            },
+            {
+                "name": "Chapter 2",
+                "endpoint": "/ch/hack-g-u-chapter-2/"
+            },
+            {
+                "name": "Chapter 1",
+                "endpoint": "/ch/hack-g-u-chapter-1/"
+            }
+        ]
+    },
+    "message": "Get Comic Info",
+    "code": 200
+}
+   ```
 
-## Local Development
+## Search Comic
+   ```
+   https://komiku-api.fly.dev/api/comic/search/{query}
+   ```
 
-Requirements:
+### API Example
+   ```
+   https://komiku-api.fly.dev/api/comic/search/one%20punch
+   ```
+   ```
+   {
+    "success": true,
+    "data": [
+        {
+            "title": "One Punch Man",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/Manga-One-Punch-Man.png",
+            "desc": "Update 5 hari lalu. Saitama dapat melumpuhkan siapa saja dan apa pun hanya dengan satu pukulan.",
+            "type": "Manga",
+            "endpoint": "/manga/one-punch-man/"
+        },
+        {
+            "title": "Onepunchman Saitama vs God",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/Manga-Onepunchman-Saitama-vs-God.jpg",
+            "desc": "Update 2 tahun lalu. Berputar di sekitar pahlawan super tituler yang telah berlatih sangat keras sehingga rambutnya rontok.",
+            "type": "Manga",
+            "endpoint": "/manga/onepunchman-saitama-vs-god/"
+        },
+        {
+            "title": "One-Punch Man (ONE)",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/Manga-One-Punch-Man-ONE.jpg",
+            "desc": "Update 9 bulan lalu. Santai, berkepala dingin, dan terasa botak, Saitama memiliki penampilan seorang pria dewasa yang tidak berbahaya.",
+            "type": "Manga",
+            "endpoint": "/manga/one-punch-man-one/"
+        },
+        {
+            "title": "Here’s a Punch",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/2021/09/Komik-Heres-a-Punch.png",
+            "desc": "Update 4 bulan lalu.  Li Xing, seorang mahasiswa, menemukan pekerjaan dengan bantuan mandor yang antusias. Tanpa diduga, kontraktor memiliki latar~",
+            "type": "Manhua",
+            "endpoint": "/manga/heres-a-punch/"
+        },
+        {
+            "title": "Fire Punch",
+            "image": "https://thumbnail.komiku.id/wp-content/uploads/2020/09/Komik-Fire-Punc.jpg",
+            "desc": "Update 1 tahun lalu. Di masa lalu yang tidak terlalu lama, Penyihir Es menyelimuti dunia dengan salju.",
+            "type": "Manga",
+            "endpoint": "/manga/fire-punch-2/"
+        }
+    ],
+    "message": "Search manga",
+    "code": 200
+}
+   ```
 
-- Node.js 18 or newer
-- npm
+## Get Chapter Detail
+   ```
+   https://komiku-api.fly.dev/api/comic/chapter{endpoint chapter}
+   ```
 
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run development server:
-
-```bash
-npm run dev
-```
-
-Open:
-
-```txt
-http://localhost:3001
-http://localhost:3001/api-docs
-```
-
-## Production
-
-```bash
-npm start
-```
-
-By default, the server uses port `3001`. You can override it with the `PORT` environment variable.
-
-## License
-
-ISC
+### API Example
+   ```
+   https://komiku-api.fly.dev/api/comic/chapter/ch/hack-g-u-chapter-1/
+   ```
+   ```
+   {
+    "success": true,
+    "data": {
+        "title": ".hack//G.U.+ Chapter 6",
+        "image": [
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-1.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-2.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-3.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-4.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-5.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-6.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-7.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-8.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-9.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-10.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-11.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-12.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-13.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-14.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-15.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-16.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-17.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-18.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-19.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-20.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-21.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-22.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-23.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-24.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-25.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-26.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-27.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-28.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-29.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-30.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-31.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-32.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-33.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-34.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-35.jpg",
+            "https://cdn.komiku.co.id/wp-content/uploads/85998-36.jpg"
+        ]
+    },
+    "message": "Get Chapter Detail",
+    "code": 200
+}
+   ```
